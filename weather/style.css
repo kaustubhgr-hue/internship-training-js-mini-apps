@@ -1,0 +1,118 @@
+:root {
+  --paper: #f3efe6;
+  --ink: #141414;
+  --muted: #7a756b;
+  --accent: #c9c3b6; /* changed from JS based on temperature */
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+
+body {
+  min-height: 100vh;
+  background: var(--paper);
+  color: var(--ink);
+  font-family: "IBM Plex Mono", ui-monospace, monospace;
+  display: flex;
+  justify-content: center;
+  padding: 32px 16px;
+}
+
+.poster {
+  width: 100%;
+  max-width: 520px;
+  display: flex;
+  flex-direction: column;
+  gap: 28px;
+}
+
+.topbar, .bottombar {
+  display: flex;
+  justify-content: space-between;
+  font-size: .8rem;
+  text-transform: uppercase;
+  letter-spacing: .15em;
+  border-top: 3px solid var(--ink);
+  padding-top: 8px;
+}
+.bottombar { color: var(--muted); border-top-width: 1px; margin-top: auto; }
+
+.label {
+  display: block;
+  font-size: .75rem;
+  text-transform: uppercase;
+  letter-spacing: .15em;
+  color: var(--muted);
+  margin-bottom: 6px;
+}
+
+.search-row { display: flex; border-bottom: 3px solid var(--ink); }
+input {
+  flex: 1;
+  min-width: 0;
+  border: none;
+  outline: none;
+  background: none;
+  font-family: "Archivo Black", sans-serif;
+  font-size: 2rem;
+  text-transform: uppercase;
+  color: var(--ink);
+  padding: 4px 0;
+}
+input::placeholder { color: #cfc9bd; }
+
+button {
+  width: 56px;
+  border: none;
+  background: var(--ink);
+  color: var(--paper);
+  font-size: 1.6rem;
+  cursor: pointer;
+}
+button:hover { background: #333; }
+button:disabled { opacity: .5; cursor: wait; }
+
+.result {
+  position: relative;
+  min-height: 320px;
+  padding-top: 12px;
+}
+
+.disc {
+  position: absolute;
+  right: -10px;
+  top: 0;
+  width: 220px;
+  height: 220px;
+  border-radius: 50%;
+  background: var(--accent);
+  transition: background .6s ease;
+  z-index: -1;
+}
+
+.city {
+  font-family: "Archivo Black", sans-serif;
+  font-size: 1.4rem;
+  text-transform: uppercase;
+  max-width: 70%;
+  word-break: break-word;
+}
+
+.temp {
+  font-family: "Archivo Black", sans-serif;
+  font-size: clamp(6rem, 30vw, 10rem);
+  line-height: .9;
+  letter-spacing: -.04em;
+  margin-top: 24px;
+}
+
+.status { margin-top: 14px; font-size: .9rem; color: var(--muted); }
+
+.idle .temp { color: #cfc9bd; }
+.loading .temp { opacity: .3; }
+.error .temp { color: #cfc9bd; }
+.error .status { color: #b3261e; }
+
+@media (max-width: 480px) {
+  input { font-size: 1.5rem; }
+  .disc { width: 160px; height: 160px; }
+}

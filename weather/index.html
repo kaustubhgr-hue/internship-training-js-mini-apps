@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Weather</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=IBM+Plex+Mono:wght@400;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main class="poster">
+    <header class="topbar">
+      <span>Weather</span>
+      <span>Nº 02</span>
+    </header>
+
+    <form id="search-form">
+      <label for="city-input" class="label">City</label>
+      <div class="search-row">
+        <input type="text" id="city-input" placeholder="Bengaluru" autocomplete="off" required>
+        <button type="submit" aria-label="Search">→</button>
+      </div>
+    </form>
+
+    <section id="result" class="result idle">
+      <div class="disc" id="disc"></div>
+      <p class="city" id="city-name">Search a city</p>
+      <p class="temp" id="temp">--°</p>
+      <p class="status" id="status">current temperature, in celsius</p>
+    </section>
+
+    <footer class="bottombar">data: wttr.in</footer>
+  </main>
+
+  <script src="script.js"></script>
+</body>
+</html>
